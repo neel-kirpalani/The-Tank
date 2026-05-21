@@ -100,6 +100,27 @@ sharktank-sim/
 
 ---
 
+## 🧠 What I Learned (The Tech Behind the Magic)
+
+I built this project to dive deep into Generative AI and web development. If you're looking at this code to learn, here are the core concepts I used that make this app work:
+
+### 1. Large Language Models (LLMs) & the Cohere API
+Instead of writing a giant tree of "if-then" statements for every possible user answer, this app uses a **Large Language Model (LLM)**. Specifically, it uses Cohere's `command-r-plus-08-2024`. By sending the user's pitch and the Shark's persona via an API call, the LLM reads the context and generates a brand new, intelligent response on the fly. 
+
+### 2. Prompt Engineering & Context Injection
+The secret to making the Sharks sound real isn't magic—it's **Prompt Engineering**. In `prompts.py`, I wrote detailed instructions telling the AI *who* it is acting as (e.g., "You are Kevin O'Leary. You care about royalties."). I also use **Context Injection**—taking variables from the user's input (like their funding ask or equity) and dynamically inserting them into the prompt before sending it to the AI. This is how the Sharks know exactly what numbers you pitched!
+
+### 3. State Management in Streamlit
+Streamlit usually re-runs the entire python script from top to bottom every time a user clicks a button. To keep the app from forgetting the conversation, I used `st.session_state`. This is a dictionary that survives these re-runs. I use it to remember:
+* `game_started`: Are we on the launchpad or in the spotlight?
+* `current_round`: Whose turn is it to speak?
+* `messages`: The entire transcript of the conversation so far, which gets sent to the AI every turn so it remembers what was just said.
+
+### 4. Custom UI & HTML/CSS Injection
+Streamlit is great for building fast apps, but it looks very... standard. To create the cinematic "Spotlight" effect, I used `st.markdown(..., unsafe_allow_html=True)`. This allowed me to inject my own custom CSS (like glassmorphism, animations, and radial gradients) to completely override the default Streamlit look. *Fun fact: One of my biggest bugs was splitting an HTML `<div>` tag across multiple markdown calls, which caused the UI to break. Always keep your HTML blocks together!*
+
+---
+
 ## 🤝 Contributing & Hosting
 
 * **Deploying to Cloud**: You can easily host this app on [Streamlit Community Cloud](https://share.streamlit.io/). Just import your GitHub repository and remember to add your `COHERE_API_KEY` to the **Secrets** section in the app settings dashboard!
