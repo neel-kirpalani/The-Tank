@@ -119,6 +119,12 @@ Streamlit usually re-runs the entire python script from top to bottom every time
 ### 4. Custom UI & HTML/CSS Injection
 Streamlit is great for building fast apps, but it looks very... standard. To create the cinematic "Spotlight" effect, I used `st.markdown(..., unsafe_allow_html=True)`. This allowed me to inject my own custom CSS (like glassmorphism, animations, and radial gradients) to completely override the default Streamlit look. *Fun fact: One of my biggest bugs was splitting an HTML `<div>` tag across multiple markdown calls, which caused the UI to break. Always keep your HTML blocks together!*
 
+### 5. Swapping APIs (How to use OpenAI, OpenRouter, or Anthropic instead)
+I chose Cohere for this project, but the code is modular! If you want to replicate this project using a different LLM provider (like OpenRouter for Llama 3, or OpenAI for GPT-4), all you have to do is change **one file**: `agents.py`.
+* First, `pip install` the SDK for your new provider (e.g. `pip install openai`).
+* Inside `agents.py`, replace the Cohere client initialization with your new client.
+* Update the `call_shark()` function to use your new provider's chat completions method. Since most modern LLM APIs (like OpenRouter) use the exact same input format (`[{"role": "user", "content": "..."}]`), your prompt engineering and UI code won't need to change at all!
+
 ---
 
 ## 🤝 Contributing & Hosting
